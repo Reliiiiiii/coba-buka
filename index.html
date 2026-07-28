@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff8fb1,#ffd3e1);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.card{
+width:420px;
+background:white;
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 15px 35px rgba(0,0,0,.2);
+position:relative;
+}
+
+h1{
+color:#ff4d88;
+margin-bottom:15px;
+}
+
+p{
+margin-bottom:20px;
+line-height:1.6;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:50px;
+font-size:17px;
+cursor:pointer;
+margin:8px;
+transition:.3s;
+}
+
+#yes{
+background:#ff4d88;
+color:white;
+}
+
+#no{
+background:#ddd;
+position:absolute;
+}
+
+.hidden{
+display:none;
+}
+
+.heart{
+position:fixed;
+font-size:24px;
+animation:fall 5s linear forwards;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px);
+opacity:1;
+}
+100%{
+transform:translateY(100vh);
+opacity:0;
+}
+}
+
+#typing{
+font-size:18px;
+color:#ff4d88;
+min-height:100px;
+white-space:pre-line;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<div id="page1">
+
+<h1>Hai 😊</h1>
+
+<p>
+Aku bikin sesuatu kecil buat kamu...
+<br><br>
+Katanya cuma butuh 1 menit.
+</p>
+
+<button onclick="next()">Mulai ❤️</button>
+
+</div>
+
+<div id="page2" class="hidden">
+
+<h1>Pertanyaan Dulu 😆</h1>
+
+<p>Kamu orangnya penasaran nggak?</p>
+
+<button id="yes">Iya 😎</button>
+
+<button id="no">Enggak 🙈</button>
+
+</div>
+
+<div id="page3" class="hidden">
+
+<h1>Sebentar...</h1>
+
+<div id="typing"></div>
+
+</div>
+
+<div id="page4" class="hidden">
+
+<h1>❤️</h1>
+
+<p>
+
+Aku sebenarnya udah lama pengen ngomong ini.
+
+Awalnya cuma kagum.
+
+Terus nyaman.
+
+Terus sering kepikiran.
+
+Dan sekarang...
+
+</p>
+
+<h2 style="color:#ff4d88">
+Aku suka sama kamu.
+</h2>
+
+<p>
+Mau nggak kita kenal lebih dekat?
+</p>
+
+<button onclick="love()">💖 Mau</button>
+
+<button onclick="wait()">🥹 Kasih Aku Waktu</button>
+
+</div>
+
+<div id="page5" class="hidden">
+
+<h1 id="result"></h1>
+
+<p id="desc"></p>
+
+</div>
+
+</div>
+
+<script>
+
+function next(){
+
+page1.classList.add("hidden");
+page2.classList.remove("hidden");
+
+}
+
+let scale=1;
+
+const no=document.getElementById("no");
+const yes=document.getElementById("yes");
+
+no.addEventListener("mouseover",()=>{
+
+const x=Math.random()*220-110;
+const y=Math.random()*140-70;
+
+no.style.transform=`translate(${x}px,${y}px)`;
+
+scale+=0.1;
+
+yes.style.transform=`scale(${scale})`;
+
+});
+
+yes.onclick=()=>{
+
+page2.classList.add("hidden");
+page3.classList.remove("hidden");
+
+type();
+
+}
+
+function type(){
+
+const text=`Loading keberanian...
+
+10%
+40%
+72%
+99%
+
+Mengumpulkan keberanian...
+
+100%
+
+Oke...
+Sekarang aku siap ngomong 😊`;
+
+let i=0;
+
+const area=document.getElementById("typing");
+
+const timer=setInterval(()=>{
+
+area.innerHTML+=text.charAt(i);
+
+i++;
+
+if(i>=text.length){
+
+clearInterval(timer);
+
+setTimeout(()=>{
+
+page3.classList.add("hidden");
+page4.classList.remove("hidden");
+
+rain();
+
+},1000);
+
+}
+
+},40);
+
+}
+
+function rain(){
+
+setInterval(()=>{
+
+const h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML=["❤️","💕","💖","💘"][Math.floor(Math.random()*4)];
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=Math.random()*20+18+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),5000);
+
+},250);
+
+}
+
+function love(){
+
+page4.classList.add("hidden");
+page5.classList.remove("hidden");
+
+result.innerHTML="YEAYYY ❤️🥹";
+
+desc.innerHTML="Makasih udah mau baca sampai akhir.<br><br>Aku harap ini jadi awal cerita yang indah buat kita. 💖";
+
+confetti();
+
+}
+
+function wait(){
+
+page4.classList.add("hidden");
+page5.classList.remove("hidden");
+
+result.innerHTML="Gapapa Kok 😊";
+
+desc.innerHTML="Aku nggak minta jawaban sekarang.<br><br>Terima kasih udah meluangkan waktu membaca semuanya. ❤️";
+
+}
+
+function confetti(){
+
+for(let i=0;i<120;i++){
+
+let c=document.createElement("div");
+
+c.innerHTML=["🎉","✨","💖"][Math.floor(Math.random()*3)];
+
+c.style.position="fixed";
+c.style.left=Math.random()*100+"vw";
+c.style.top="-20px";
+c.style.fontSize=Math.random()*20+15+"px";
+c.style.animation=`fall ${Math.random()*2+2}s linear`;
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
